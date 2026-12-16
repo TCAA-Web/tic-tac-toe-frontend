@@ -6,7 +6,7 @@ const startButton = document.getElementById('start_game')
 const playerUI = document.getElementById('player')
 const winUI = document.getElementById('win')
   
-const socket = io("http://localhost:4000");
+const socket = io("https://tic-tac-toe-express-production.up.railway.app");
 
 socket.on('connect', () => {
     chatBox.innerHTML += `<p>New user connected</p> \n`
