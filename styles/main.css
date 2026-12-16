@@ -1,0 +1,10 @@
+#board {
+  width: 80%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 40vh;
+  button {
+    border: solid 1px black;
+  }
+}
