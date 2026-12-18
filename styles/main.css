@@ -83,6 +83,9 @@ button { cursor: pointer; }
 }
 .primary-button { height: 42px; background: #665cf6; color: white; }
 .primary-button:hover, .start-button:hover:not(:disabled) { background: #7770ff; }
+.lobby-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lobby-actions .primary-button,
+.lobby-actions .secondary-button { width: 100%; min-height: 42px; }
 .form-error { min-height: 18px; margin: 8px 0 0; color: #ff7b86; font-size: 12px; }
 
 .room-code-row { display: flex; justify-content: space-between; align-items: center; }

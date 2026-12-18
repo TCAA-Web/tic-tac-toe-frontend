@@ -40,13 +40,24 @@ joinForm.addEventListener("submit", (event) => {
   const roomName = roomCodeInput.value.trim().toUpperCase();
   roomCodeInput.value = roomName;
   roomError.textContent = "";
+  if (!roomName) {
+    roomError.textContent = "Enter a room code to join.";
+    return;
+  }
   socket.emit("join_room", { roomName, displayName });
+});
+
+document.getElementById("createRoom").addEventListener("click", () => {
+  const displayName = displayNameInput.value.trim();
+  roomError.textContent = "";
+  socket.emit("create_room", { displayName });
 });
 
 socket.on("room_joined", ({ code }) => {
   activeRoom = code;
   joinPanel.classList.add("hidden");
   roomPanel.classList.remove("hidden");
+  roomCodeInput.value = code;
   activeRoomCode.textContent = code;
   gameTitle.textContent = `Room ${code}`;
 });

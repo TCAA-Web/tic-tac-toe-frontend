@@ -33,9 +33,12 @@
             </label>
             <label>
               Room code
-              <input id="roomCode" name="roomCode" maxlength="12" placeholder="e.g. FOX42" required />
+              <input id="roomCode" name="roomCode" maxlength="12" placeholder="e.g. FOX42" />
             </label>
-            <button class="primary-button" type="submit">Join room</button>
+            <div class="lobby-actions">
+              <button class="primary-button" type="submit">Join room</button>
+              <button class="secondary-button" id="createRoom" type="button">Create room</button>
+            </div>
           </form>
           <p class="form-error" id="roomError"></p>
         </section>
