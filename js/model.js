@@ -1,7 +1,7 @@
 import { io } from "https://cdn.socket.io/4.8.4/socket.io.esm.min.js";
 
 export class GameModel {
-  constructor(serverUrl = process.env.PROD_RAILWAY_URL || "http://127.0.0.1:4000") {
+  constructor(serverUrl = "https://tic-tac-toe-express-production.up.railway.app") {
     this.socket = io(serverUrl);
     this.listeners = new Map();
     this.activeRoom = null;
