@@ -1,33 +1,111 @@
 <!doctype html>
 <html lang="en">
+  
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tic Tac Toe</title>
+    <title>Noughts & Crosses</title>
     <script src="./js/game.js" type="module"></script>
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
+
   <body>
-    <form id="chatForm">
-      <input name="message" type="text" placeholder="Chat here...." />
-      <button type="submit">Submit</button>
-    </form>
-    <div id="chatBox"></div>
+    <main class="app-shell">
+      <aside class="lobby-panel">
+        <div class="brand">
+          <div class="brand-mark">X O</div>
+          <div>
+            <h1>Noughts &amp; Crosses</h1>
+            <p>Private room play</p>
+          </div>
+        </div>
 
-    <button id="start_game">Start game</button>
-    <h1 id="win"></h1>
-    <h2 id="player"></h2>
+        <section class="lobby-card" id="joinPanel">
+          <div class="section-heading">
+            <span>Lobby</span>
+            <span class="live-dot">Live</span>
+          </div>
+          <p class="muted">Join a friend with a room code or create a new room.</p>
+          <form id="joinForm" class="join-form">
+            <label>
+              Display name
+              <input id="displayName" name="displayName" maxlength="18" placeholder="Your name" required />
+            </label>
+            <label>
+              Room code
+              <input id="roomCode" name="roomCode" maxlength="12" placeholder="e.g. FOX42" required />
+            </label>
+            <button class="primary-button" type="submit">Join room</button>
+          </form>
+          <p class="form-error" id="roomError"></p>
+        </section>
 
-    <div id="board">
-      <button data-pos="1"></button>
-      <button data-pos="2"></button>
-      <button data-pos="3"></button>
-      <button data-pos="4"></button>
-      <button data-pos="5"></button>
-      <button data-pos="6"></button>
-      <button data-pos="7"></button>
-      <button data-pos="8"></button>
-      <button data-pos="9"></button>
-    </div>
+        <section class="room-card hidden" id="roomPanel">
+          <div class="room-code-row">
+            <div>
+              <span class="eyebrow">Room</span>
+              <strong id="activeRoomCode">----</strong>
+            </div>
+            <button class="icon-button" id="copyRoom" title="Copy room code" type="button">Copy</button>
+          </div>
+          <div id="playerList" class="player-list"></div>
+          <button class="secondary-button" id="leaveRoom" type="button">Leave room</button>
+        </section>
+
+        <div class="connection-status" id="connectionStatus">
+          <span></span>
+          Connecting...
+        </div>
+      </aside>
+
+      <section class="game-panel">
+        <header class="game-header">
+          <div>
+            <span class="eyebrow">Current match</span>
+            <h2 id="gameTitle">Waiting for a room</h2>
+          </div>
+          <button class="start-button" id="start_game" type="button" disabled>Start game</button>
+        </header>
+
+        <div class="game-content">
+          <section class="board-area">
+            <div class="turn-banner" id="turnBanner">
+              <span id="turnIndicator"></span>
+              <strong id="turnText">Join a room to begin</strong>
+            </div>
+            <div id="board" class="board" aria-label="Tic tac toe board">
+              <button data-pos="1" aria-label="Top left"></button>
+              <button data-pos="2" aria-label="Top center"></button>
+              <button data-pos="3" aria-label="Top right"></button>
+              <button data-pos="4" aria-label="Middle left"></button>
+              <button data-pos="5" aria-label="Center"></button>
+              <button data-pos="6" aria-label="Middle right"></button>
+              <button data-pos="7" aria-label="Bottom left"></button>
+              <button data-pos="8" aria-label="Bottom center"></button>
+              <button data-pos="9" aria-label="Bottom right"></button>
+            </div>
+            <p id="win" class="win-message"></p>
+          </section>
+
+          <aside class="chat-panel">
+            <header>
+              <div>
+                <span class="eyebrow">Room chat</span>
+                <h3>Messages</h3>
+              </div>
+              <span class="chat-count" id="chatCount">0</span>
+            </header>
+            <div id="chatBox" class="chat-messages">
+              <p class="chat-empty">Messages from this room will appear here.</p>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <input name="message" type="text" maxlength="240" placeholder="Type a message..." autocomplete="off" />
+              <button type="submit" aria-label="Send message">Send</button>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
+
